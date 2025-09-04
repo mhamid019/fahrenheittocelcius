@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fahrenheit to Celcius</title>
+
+    <style>
+        html {
+            font-size: 15px;
+            font-family: system-ui, sans-serif;
+        }
+
+        .btn, select, [type="submit"], input[type="reset"], input[type="text"],input[type="number"],input[type="password"],input[type="search"],input[type="email"] { height: 36px; padding: 8px 12px; border: 1px solid #e9dbdb; color: inherit; border-radius: 5px; vertical-align: middle; margin: 5px;}
+
+        button {user-select: none; cursor: pointer;}
+
+        .container {
+            max-width: 300px;
+            height: auto;
+            border-radius: 8px;
+            margin: 2rem auto 1rem;
+            padding: 1rem;
+            background: rgb(72, 46, 72);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+        .container h3 {color: rgb(118, 243, 143); text-align: center;}
+        .container .box {
+            margin: 1rem auto;
+        }
+        .container input {height: 20px; color: #000;}
+        .container .box {color: rgb(221, 213, 221); font-weight: bold; letter-spacing: 1px;}
+        .container button {color: #200; font-weight: bold; width: 100px;}
+
+
+    </style>
+
+</head>
+
+<body id="body">
+
+    <div class="container">
+        <h3>Fahrenheit to Celcius</h3>
+        <form action="#">
+            <div class="box"><label for="f-input">Enter:</label></div>
+            <div class="box"><input type="number" id="f-input" name="f-input" placeholder="Enter Fahrenheit Temp"></div>
+            <div class="box">Result: <span id="result"></span></div>
+            <div class="box btn-box"><button class="btn">Convert</button></div>
+        </form>
+    </div>
+
+
+
+    <script>
+
+
+        document.querySelector(".container .btn").addEventListener("click", function(e) {
+            e.preventDefault();
+            let inputValue = document.querySelector("#f-input").value;
+            if(!inputValue) {
+                alert("Please enter a number");
+                return false;
+            }
+
+            let inputResult = document.querySelector("#result");
+            let celcius = Math.floor((inputValue - 32) * 5 / 9);
+            inputResult.innerHTML = celcius + " &#8451;";
+            inputResult.style.color = "#ff9"
+        });
+
+        document.querySelector(".container #f-input").addEventListener("input", function(e) {
+            // let inputValue = document.querySelector("#f-input").value;
+            let inputResult = document.querySelector("#result");
+            inputResult.innerHTML = "";
+        });
+
+
+
+    // change the bg color based on the below conditions
+    function changeBackground() {
+        const hr = new Date().getHours();
+        let myBody = document.querySelector("body");
+        myBody.style.backgroundColor = (hr >= 6 && hr < 19) ? "#cc5858" : "#aa2d99";
+    }
+    changeBackground();
+    </script>
+
+</body>
+
+</html>
